@@ -40,6 +40,14 @@ Endpoints:
 
 - `POST /v1/traces` - OTLP/HTTP JSON trace export (`application/json`).
 - `GET /healthz` - liveness check.
+- `GET /metrics` - Prometheus text exposition of proxy counters.
+
+## Metrics
+
+`GET /metrics` exposes counters for received, kept, and dropped spans and
+traces, upstream forward errors, and a `tail_otel_pending_traces` gauge for
+the current decision window. Scrape it from Prometheus or the OpenTelemetry
+Collector `prometheusreceiver` to watch sampling ratios and buffer pressure.
 
 OTLP/HTTP protobuf payloads are not decoded; point JSON exporters at this
 proxy or put an OpenTelemetry Collector with a JSON-capable exporter in
