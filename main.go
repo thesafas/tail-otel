@@ -52,6 +52,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	proxy.Register(mux)
+	mux.Handle("GET /metrics", proxy.MetricsHandler())
 
 	srv := &http.Server{
 		Addr:              cfg.Listen,
