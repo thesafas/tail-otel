@@ -1,0 +1,12 @@
+# Build output
+/tail-otel
+/bin/
+*.exe
+*.test
+*.out
+
+# Local config overrides
+config.local.json
+
+# OS files
+.DS_Store
